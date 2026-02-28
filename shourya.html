@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bhumika 💖</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:16px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    margin:8px 0;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4d6d;
+    color:white;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border-radius:25px;
+    border:none;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.heart{
+    position:fixed;
+    top:100%;
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+#noBtn{
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/Umqb9KENgmk?autoplay=1&loop=1&playlist=Umqb9KENgmk"
+frameborder="0" allow="autoplay"></iframe>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login" class="page active">
+    <h1>Enter Password 💕</h1>
+    <input type="password" id="pass" placeholder="Enter password">
+    <button onclick="checkPass()">Open 💖</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+    <h1>Hi Bhumika 😊</h1>
+    <p>I made something special just for you...</p>
+    <button onclick="showPage('reasons')">Click Here 💕</button>
+</div>
+
+<!-- REASONS -->
+<div id="reasons" class="page">
+    <h1>Why You Are Special 💖</h1>
+    <p>✨ You always make me smile</p>
+    <p>✨ You are kind and caring</p>
+    <p>✨ You are truly one of a kind</p>
+    <button onclick="showPage('final')">One Last Thing 💌</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="page">
+    <h1 id="typing"></h1>
+    <p>Can we start fresh, Bhumika? 😊</p>
+    <button onclick="celebrate()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😅</button>
+</div>
+
+</div>
+
+<script>
+
+// PASSWORD
+function checkPass(){
+    var password="bhumika_cutie";
+    var input=document.getElementById("pass").value;
+    if(input===password){
+        showPage("home");
+    }else{
+        alert("Wrong password 😅 Try again");
+    }
+}
+
+// PAGE SWITCH
+function showPage(id){
+    var pages=document.getElementsByClassName("page");
+    for(var i=0;i<pages.length;i++){
+        pages[i].classList.remove("active");
+    }
+    document.getElementById(id).classList.add("active");
+    if(id==="final"){typeText();}
+}
+
+// TYPING EFFECT
+function typeText(){
+    var text="I Am Really Sorry Bhumika 💔";
+    var i=0;
+    document.getElementById("typing").innerHTML="";
+    var typing=setInterval(function(){
+        if(i<text.length){
+            document.getElementById("typing").innerHTML+=text.charAt(i);
+            i++;
+        }else{
+            clearInterval(typing);
+        }
+    },60);
+}
+
+// FLOATING HEARTS
+setInterval(function(){
+    var heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(function(){heart.remove();},4000);
+},700);
+
+// MOVE NO BUTTON
+function moveNo(){
+    var btn=document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*70+"%";
+    btn.style.top=Math.random()*70+"%";
+}
+
+// FIREWORKS
+function celebrate(){
+    alert("Yayyyy ❤️ Thank You Bhumika!!!");
+    for(let i=0;i<80;i++){
+        let spark=document.createElement("div");
+        spark.style.position="fixed";
+        spark.style.width="4px";
+        spark.style.height="4px";
+        spark.style.background="white";
+        spark.style.left=Math.random()*100+"vw";
+        spark.style.top=Math.random()*100+"vh";
+        spark.style.borderRadius="50%";
+        document.body.appendChild(spark);
+        setTimeout(()=>{spark.remove();},800);
+    }
+}
+
+</script>
+
+</body>
+</html>
